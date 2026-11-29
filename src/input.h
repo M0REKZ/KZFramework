@@ -35,6 +35,10 @@ public:
     //Allows receiving chars from keyboard
     void SetTextInputMode(bool mode);
 
+    // WASD, arrows, idk
+    void SetKeyboardMode(const char * pmovement_type);
+    void SetMouseCatched(bool catchmouse);
+
     struct SState
     {
         Uint8 Up;
@@ -48,6 +52,8 @@ public:
 
         float MouseX;
         float MouseY;
+        float MouseDeltaX;
+        float MouseDeltaY;
         Uint8 MouseClick;
         Uint8 MouseRightClick;
 
@@ -57,6 +63,12 @@ public:
         Uint8 Shift;
         char LastTextInput[128] = {'\0'};
     };
+
+    enum class EKeyboardMode
+    {
+        ARROWS,
+        WASD, //kinda random but i guess 3D games can be more playable
+    };
     
     SState InputState;
     SState PreviousInputState;
@@ -65,6 +77,10 @@ public:
 
     // probably the worst way of making """""random"""""
     Uint64 EvilRandom();
+
+private:
+    EKeyboardMode m_KeyboardMode;
+    bool m_MouseCatched;
 };
 
 extern CKZInput KZInput;

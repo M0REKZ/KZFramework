@@ -370,6 +370,12 @@ static int KZInput_GetInputState(lua_State * ls)
     lua_pushnumber(ls, pInputState->MouseY);
     lua_setfield(ls, -2, "MouseY");
 
+    lua_pushnumber(ls, pInputState->MouseDeltaX);
+    lua_setfield(ls, -2, "MouseDeltaX");
+
+    lua_pushnumber(ls, pInputState->MouseDeltaY);
+    lua_setfield(ls, -2, "MouseDeltaY");
+
     lua_pushboolean(ls, pInputState->MouseClick);
     lua_setfield(ls, -2, "MouseClick");
 
@@ -403,6 +409,23 @@ static int KZInputBindEvilRandom(lua_State * ls)
 static int KZInputBindSetTextInputMode(lua_State * ls)
 {
     KZInput.SetTextInputMode(lua_toboolean(ls, 1));
+    return 0;
+}
+
+static int KZInputBindSetKeyboardMode(lua_State * ls)
+{
+    const char * pArg = luaL_checkstring(ls, 1);
+    if(pArg)
+    {
+        KZInput.SetKeyboardMode(pArg);
+    }
+    return 0;
+}
+
+static int KZInputBindSetMouseCatched(lua_State * ls)
+{
+    bool catchmouse = lua_toboolean(ls, 1);
+    KZInput.SetMouseCatched(catchmouse);
     return 0;
 }
 
@@ -613,6 +636,12 @@ static int KZImagesSet3DImage(lua_State * ls)
     return 0;
 }
 
+static int KZWindowBindRageQuit(lua_State * ls)
+{
+    KZWindow.RageQuit();
+    return 0;
+}
+
 //KZWindow
 static const luaL_Reg KZWindowBind[] = {
     {"ConvertToWindowDrawColor", KZWindowBindConverToWindowDrawColor},
@@ -632,6 +661,7 @@ static const luaL_Reg KZWindowBind[] = {
     {"Clear3DDrawing", KZWindowBindClear3DDrawing},
     {"Add3DVertex", KZWindowBindAdd3DVertex},
     {"ResizeWindow", KZWindowBindResizeWindow},
+    {"RageQuit", KZWindowBindRageQuit},
     {NULL, NULL}
 };
 
@@ -671,6 +701,8 @@ static const luaL_Reg KZInputBind[] = {
     {"InputState", KZInput_GetInputState},
     {"EvilRandom", KZInputBindEvilRandom},
     {"SetTextInputMode", KZInputBindSetTextInputMode},
+    {"SetKeyboardMode", KZInputBindSetKeyboardMode},
+    {"SetMouseCatched", KZInputBindSetMouseCatched},
     {NULL, NULL}
 };
 

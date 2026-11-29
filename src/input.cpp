@@ -33,6 +33,10 @@ void CKZInput::HandleInput(SDL_Event e)
 {
     switch (e.type)
     {
+    case SDL_EVENT_MOUSE_MOTION:
+        InputState.MouseDeltaX = e.motion.xrel;
+        InputState.MouseDeltaY = e.motion.yrel;
+        break;
     case SDL_EVENT_MOUSE_BUTTON_UP:
         if(e.button.button == SDL_BUTTON_LEFT)
             QueuedInput.MouseClick = e.button.down;
@@ -66,54 +70,6 @@ void CKZInput::HandleInput(SDL_Event e)
     case SDL_EVENT_KEY_UP:
         switch (e.key.scancode)
         {
-        case SDL_SCANCODE_UP:
-            if(e.type == SDL_EVENT_KEY_DOWN)
-                InputState.Up = true;
-            QueuedInput.Up = e.key.down;
-            break;
-
-        case SDL_SCANCODE_DOWN:
-            if(e.type == SDL_EVENT_KEY_DOWN)
-                InputState.Down = true;
-            QueuedInput.Down = e.key.down;
-            break;
-
-        case SDL_SCANCODE_LEFT:
-            if(e.type == SDL_EVENT_KEY_DOWN)
-                InputState.Left = true;
-            QueuedInput.Left = e.key.down;
-            break;
-
-        case SDL_SCANCODE_RIGHT:
-            if(e.type == SDL_EVENT_KEY_DOWN)
-                InputState.Right = true;
-            QueuedInput.Right = e.key.down;
-            break;
-
-        case SDL_SCANCODE_Z:
-            if(e.type == SDL_EVENT_KEY_DOWN)
-                InputState.Jump = true;
-            QueuedInput.Jump = e.key.down;
-            break;
-
-        case SDL_SCANCODE_S:
-            if(e.type == SDL_EVENT_KEY_DOWN)
-                InputState.Run = true;
-            QueuedInput.Run = e.key.down;
-            break;
-        
-        case SDL_SCANCODE_A:
-            if(e.type == SDL_EVENT_KEY_DOWN)
-                InputState.AltJump = true;
-            QueuedInput.AltJump = e.key.down;
-            break;
-
-        case SDL_SCANCODE_X:
-            if(e.type == SDL_EVENT_KEY_DOWN)
-                InputState.AltRun = true;
-            QueuedInput.AltRun = e.key.down;
-            break;
-
         case SDL_SCANCODE_RETURN:
             if(e.type == SDL_EVENT_KEY_DOWN)
                 InputState.Enter = true;
@@ -141,6 +97,118 @@ void CKZInput::HandleInput(SDL_Event e)
 
         default:
             break;
+        }
+        if(m_KeyboardMode == EKeyboardMode::ARROWS)
+        {
+            switch (e.key.scancode)
+            {
+            case SDL_SCANCODE_UP:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.Up = true;
+                QueuedInput.Up = e.key.down;
+                break;
+
+            case SDL_SCANCODE_DOWN:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.Down = true;
+                QueuedInput.Down = e.key.down;
+                break;
+
+            case SDL_SCANCODE_LEFT:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.Left = true;
+                QueuedInput.Left = e.key.down;
+                break;
+
+            case SDL_SCANCODE_RIGHT:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.Right = true;
+                QueuedInput.Right = e.key.down;
+                break;
+
+            case SDL_SCANCODE_Z:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.Jump = true;
+                QueuedInput.Jump = e.key.down;
+                break;
+
+            case SDL_SCANCODE_S:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.Run = true;
+                QueuedInput.Run = e.key.down;
+                break;
+            
+            case SDL_SCANCODE_A:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.AltJump = true;
+                QueuedInput.AltJump = e.key.down;
+                break;
+
+            case SDL_SCANCODE_X:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.AltRun = true;
+                QueuedInput.AltRun = e.key.down;
+                break;
+            
+            default:
+                break;
+            }
+        }
+        else if(m_KeyboardMode == EKeyboardMode::WASD)
+        {
+            switch (e.key.scancode)
+            {
+            case SDL_SCANCODE_W:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.Up = true;
+                QueuedInput.Up = e.key.down;
+                break;
+
+            case SDL_SCANCODE_S:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.Down = true;
+                QueuedInput.Down = e.key.down;
+                break;
+
+            case SDL_SCANCODE_A:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.Left = true;
+                QueuedInput.Left = e.key.down;
+                break;
+
+            case SDL_SCANCODE_D:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.Right = true;
+                QueuedInput.Right = e.key.down;
+                break;
+
+            case SDL_SCANCODE_SPACE:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.Jump = true;
+                QueuedInput.Jump = e.key.down;
+                break;
+
+            case SDL_SCANCODE_E: //SHIFT is already used D:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.Run = true;
+                QueuedInput.Run = e.key.down;
+                break;
+            
+            case SDL_SCANCODE_X:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.AltJump = true;
+                QueuedInput.AltJump = e.key.down;
+                break;
+
+            case SDL_SCANCODE_Q:
+                if(e.type == SDL_EVENT_KEY_DOWN)
+                    InputState.AltRun = true;
+                QueuedInput.AltRun = e.key.down;
+                break;
+            
+            default:
+                break;
+            }
         }
         break;
     
@@ -209,6 +277,41 @@ void CKZInput::SetTextInputMode(bool mode)
     else if(SDL_TextInputActive(KZWindow.pMainWindow))
     {
         SDL_StopTextInput(KZWindow.pMainWindow);
+    }
+}
+
+void CKZInput::SetKeyboardMode(const char *pmovement_type)
+{
+    if(pmovement_type)
+    {
+        switch (*pmovement_type)
+        {
+        case 'a':
+        case 'A':
+            m_KeyboardMode = EKeyboardMode::ARROWS;
+            return;
+
+        case 'w':
+        case 'W':
+            m_KeyboardMode = EKeyboardMode::WASD;
+            return;
+        }
+    }
+
+    m_KeyboardMode = EKeyboardMode::ARROWS;
+}
+
+void CKZInput::SetMouseCatched(bool catchmouse)
+{
+    if(catchmouse)
+    {
+        m_MouseCatched = true;
+        SDL_SetWindowRelativeMouseMode(KZWindow.pMainWindow, true);
+    }
+    else
+    {
+        m_MouseCatched = false;
+        SDL_SetWindowRelativeMouseMode(KZWindow.pMainWindow, false);
     }
 }
 

@@ -197,6 +197,13 @@ bool CKZWindow::ResizeWindow(int new_w, int new_h)
     return res;
 }
 
+void CKZWindow::RageQuit()
+{
+    SDL_Event event = {0};
+    event.type = SDL_EVENT_QUIT;
+    SDL_PushEvent(&event);
+}
+
 void CKZWindow::Delay(int ms)
 {
     if (ms <= 0)

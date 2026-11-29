@@ -56,6 +56,7 @@ public:
     bool ChangeWindowTitle(const char * pnewtitle);
     void SetTargetDelay(unsigned int delay) { TargetDelay = delay; }
     bool ResizeWindow(int new_w, int new_h);
+    void RageQuit();
 
     //Drawing
 
