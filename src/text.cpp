@@ -60,6 +60,16 @@ bool CKZText::LoadText(const char *pfile)
         return true;
     }
 
+    filename = KZFiles.GetBasePath() + "data/font/" + std::string(pfile) + ".otf";
+
+    pFont = TTF_OpenFont(filename.c_str(), 20);
+
+    if(pFont)
+    {
+        LoadedText = pFont;
+        return true;
+    }
+
     SDL_Log("ERROR: Could not load font %s!\n", filename.c_str());
 
     return false;

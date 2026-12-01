@@ -131,6 +131,8 @@ bool CKZWindow::ResetSurface()
     swLoadIdentity();
     swFrustum(-right, right, -top, top, 0.1, 4096);
 
+    swEnable(SW_BLEND);
+    swBlendFunc(SW_SRC_ALPHA, SW_ONE_MINUS_SRC_ALPHA);
     swEnable(SW_DEPTH_TEST);
     swEnable(SW_TEXTURE_2D);
     swClear(SW_COLOR_BUFFER_BIT | SW_DEPTH_BUFFER_BIT);
