@@ -113,28 +113,10 @@ else()
     add_subdirectory(${PROJECT_SOURCE_DIR}/lib/LuaJIT EXCLUDE_FROM_ALL)
 endif()
 
-set(KZFRAMEWORK_SRC_FILES
-    src/crossplatform.cpp
-    src/crossplatform.h
-    src/files.cpp
-    src/files.h
-    src/globals.cpp
-    src/globals.h
-    src/images.cpp
-    src/images.h
-    src/input.cpp
-    src/input.h
-    src/rlsw_link.c
-    src/rlsw_include.h
-    src/scripts.cpp
-    src/scripts.h
-    src/sounds.cpp
-    src/sounds.h
-    src/text.cpp
-    src/text.h
-    src/window.cpp
-    src/window.h
-    src/main.cpp
+file(GLOB KZFRAMEWORK_SRC_FILES CONFIGURE_DEPENDS
+    src/*.c
+    src/*.cpp
+    src/*.h
 )
 
 if(${CMAKE_SYSTEM_NAME} MATCHES "Android")
