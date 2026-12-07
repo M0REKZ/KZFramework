@@ -154,8 +154,9 @@ static int KZWindowBindResizeWindow(lua_State * ls)
 static int KZImagesBindLoadImage(lua_State * ls)
 {
     unsigned int id = luaL_checkinteger(ls, 1);
+    const char * pArg = luaL_optstring(ls, 2, nullptr);
 
-    lua_pushinteger(ls, KZImages.LoadImage(id));
+    lua_pushinteger(ls, KZImages.LoadImage(id, pArg));
     return 1;
 }
 
@@ -260,24 +261,27 @@ static int KZSoundsBindLoadAudio(lua_State * ls)
 {
     unsigned int id = luaL_checkinteger(ls, 1);
     bool predecode = lua_toboolean(ls, 2);
+    const char * pArg = luaL_optstring(ls, 3, nullptr);
 
-    lua_pushinteger(ls, KZSounds.LoadAudio(id, predecode));
+    lua_pushinteger(ls, KZSounds.LoadAudio(id, predecode, pArg));
     return 1;
 }
 
 static int KZSoundsBindLoadMusic(lua_State * ls)
 {
     unsigned int id = luaL_checkinteger(ls, 1);
+    const char * pArg = luaL_optstring(ls, 2, nullptr);
 
-    lua_pushinteger(ls, KZSounds.LoadMusic(id));
+    lua_pushinteger(ls, KZSounds.LoadMusic(id, pArg));
     return 1;
 }
 
 static int KZSoundsBindLoadSoundEffect(lua_State * ls)
 {
     unsigned int id = luaL_checkinteger(ls, 1);
+    const char * pArg = luaL_optstring(ls, 2, nullptr);
 
-    lua_pushinteger(ls, KZSounds.LoadSoundEffect(id));
+    lua_pushinteger(ls, KZSounds.LoadSoundEffect(id, pArg));
     return 1;
 }
 

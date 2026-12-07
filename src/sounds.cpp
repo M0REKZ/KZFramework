@@ -68,13 +68,22 @@ void CKZSounds::Destroy()
     MIX_Quit();
 }
 
-unsigned int CKZSounds::LoadAudio(unsigned int snd, bool predecode)
+unsigned int CKZSounds::LoadAudio(unsigned int snd, bool predecode, const char * psndname)
 {
     if(LoadedSounds.find(snd) != LoadedSounds.end())
         return snd;
 
+    std::string filename;
+
     //try mp3
-    std::string filename = KZFiles.GetBasePath() + "data/audios/" + std::to_string(snd) + ".mp3";
+    if(psndname)
+    {
+        filename = KZFiles.GetBasePath() + "data/audios/" + psndname + ".mp3";
+    }
+    else
+    {
+        filename = KZFiles.GetBasePath() + "data/audios/" + std::to_string(snd) + ".mp3";
+    }
 
     MIX_Audio * pSnd = MIX_LoadAudio(pMainMixer, filename.c_str(), predecode);
 
@@ -82,7 +91,14 @@ unsigned int CKZSounds::LoadAudio(unsigned int snd, bool predecode)
         goto onsuccess;
 
     //try wav
-    filename = KZFiles.GetBasePath() + "data/audios/" + std::to_string(snd) + ".wav";
+    if(psndname)
+    {
+        filename = KZFiles.GetBasePath() + "data/audios/" + psndname + ".wav";
+    }
+    else
+    {
+        filename = KZFiles.GetBasePath() + "data/audios/" + std::to_string(snd) + ".wav";
+    }
 
     pSnd = MIX_LoadAudio(pMainMixer, filename.c_str(), predecode);
 

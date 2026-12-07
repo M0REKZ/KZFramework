@@ -29,12 +29,21 @@
 
 CKZImages KZImages;
 
-unsigned int CKZImages::LoadImage(unsigned int img)
+unsigned int CKZImages::LoadImage(unsigned int img, const char * pimgname)
 {
     if(LoadedImages.find(img) != LoadedImages.end())
         return img;
 
-    std::string filename = KZFiles.GetBasePath() + "data/images/" + std::to_string(img) + ".png";
+    std::string filename;
+
+    if(pimgname)
+    {
+        filename = KZFiles.GetBasePath() + "data/images/" + pimgname + ".png";
+    }
+    else
+    {
+        filename = KZFiles.GetBasePath() + "data/images/" + std::to_string(img) + ".png";
+    }
 
     SDL_Surface * pImg = SDL_LoadPNG(filename.c_str());
 

@@ -83,7 +83,7 @@ int main(int argc, char ** args)
     int ret = 0;
     if(init_everything())
     {
-        KZImages.LoadImage(0);
+        KZImages.LoadImage(0, nullptr);
 
         #ifdef KZFRAMEWORK_USE_GAME_DIR
         if(KZScripts.RunScript("game/main.lua"))

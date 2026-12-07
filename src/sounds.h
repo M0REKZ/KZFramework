@@ -53,9 +53,9 @@ public:
     bool Init();
     void Destroy();
 
-    unsigned int LoadAudio(unsigned int snd, bool predecode);
-    unsigned int LoadMusic(unsigned int snd) { return LoadAudio(snd, false); }
-    unsigned int LoadSoundEffect(unsigned int snd) { return LoadAudio(snd, true); }
+    unsigned int LoadAudio(unsigned int snd, bool predecode, const char * psndname);
+    unsigned int LoadMusic(unsigned int snd, const char * psndname) { return LoadAudio(snd, false, psndname); }
+    unsigned int LoadSoundEffect(unsigned int snd, const char * psndname) { return LoadAudio(snd, true, psndname); }
     bool IsSoundSlotBusy(unsigned int snd);
     bool PlayAudio(unsigned int snd, bool loop, float volume);
     void SetPlayingAudioVolume(unsigned int snd, float volume);
