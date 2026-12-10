@@ -32,6 +32,8 @@ extern "C"
 class CKZScripts
 {
     int MainLuaFunc = LUA_NOREF;
+    int ErrorHandlerFunc = LUA_NOREF;
+    static int ErrorHandler(lua_State * ls);
 public:
     static lua_State * MainLuaState;
 
@@ -117,7 +119,7 @@ public:
         {
             lua_rawgeti(MainLuaState, LUA_REGISTRYINDEX, MainLuaFunc);
 
-            if (lua_pcall(MainLuaState, 0, 0, 0) != 0 /* LUA_OK */)
+            if (lua_pcall(MainLuaState, 0, 0, ErrorHandlerFunc) != 0 /* LUA_OK */)
             {
                 SDL_Log("ERROR LUAJIT: %s\n", lua_tostring(MainLuaState, -1));
                 lua_pop(MainLuaState, 1);

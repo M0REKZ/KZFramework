@@ -786,12 +786,28 @@ static const luaL_Reg KZGlobalsBind[] = {
     }
 #endif
 
+int CKZScripts::ErrorHandler(lua_State *ls)
+{
+    const char *msg = lua_tostring(ls, 1);
+
+    if (msg == NULL)
+        msg = "Unknown Lua error";
+
+    luaL_traceback(ls, ls, msg, 1);
+
+    return 1;
+}
+
 bool CKZScripts::Init()
 {
     MainLuaState = luaL_newstate();
     if(MainLuaState)
     {
         luaL_openlibs(MainLuaState);
+
+        //push error handler for traceback
+        lua_pushcfunction(MainLuaState, ErrorHandler);
+        ErrorHandlerFunc = lua_gettop(MainLuaState);
 
         //push our own loader because android is weird
         #ifdef __ANDROID__
