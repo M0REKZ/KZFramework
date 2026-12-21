@@ -113,7 +113,7 @@ bool CKZWindow::ResetSurface()
         SDL_Log("ERROR INIT SDL: %s\n", SDL_GetError());
         return false;
     }
-    SDL_SetTextureScaleMode(pMainTexture, SDL_SCALEMODE_NEAREST);
+    SDL_SetTextureScaleMode(pMainTexture, SDL_SCALEMODE_PIXELART);
 
 
     if(!swInit(Width, Height))
