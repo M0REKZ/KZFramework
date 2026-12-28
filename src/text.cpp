@@ -24,6 +24,19 @@
 
 CKZText KZText;
 
+//Get expected size of the UTF8 character
+#define KZ_UTF8_CHAR_SIZE(firstcharbyte) \
+    (!(firstcharbyte & 128) ? 1 : \
+        ( \
+            ((firstcharbyte & (64 | 32)) == 64) ? 2 : \
+            ( \
+                ((firstcharbyte & (64 | 32 | 16)) == (64 | 32)) ? 3 : \
+                ( \
+                    ((firstcharbyte & (64 | 32 | 16 | 8)) == (64 | 32 | 16)) ? 4 : 0 \
+                ) \
+            ) \
+        ))
+
 bool CKZText::Init()
 {
     if(!TTF_Init())
@@ -120,17 +133,7 @@ bool CKZText::AddCharacter(const unsigned char * p_ch)
     if(p_ch[0] == ' ')
         return false;
 
-    Uint8 utf8size =
-    !(*p_ch & 128) ? 1 :
-    (
-        ((*p_ch & (64 | 32)) == 64) ? 2 :
-        (
-            ((*p_ch & (64 | 32 | 16)) == (64 | 32)) ? 3 :
-            (
-                ((*p_ch & (64 | 32 | 16 | 8)) == (64 | 32 | 16)) ? 4 : 0
-            )
-        )
-    );
+    Uint8 utf8size = KZ_UTF8_CHAR_SIZE(*p_ch);
 
     //first byte codepoint is not valid
     if(!utf8size)
@@ -153,6 +156,11 @@ bool CKZText::AddCharacter(const unsigned char * p_ch)
             }
         }
     }
+
+    //dont need to add it if its already there.
+    //if its in TextCharCache, its also in TextCharOutlineCache
+    if (TextCharCache.find(ch) != TextCharCache.end())
+        return true;
 
     Uint8 success = 0;
     
@@ -231,21 +239,12 @@ bool CKZText::AddCharSet(std::string epiccharset)
     {
         const unsigned char * p_ch = ((const unsigned char *)epiccharset.c_str())+i;
 
-        char utf8size =
-        !(*p_ch & 128) ? 1 :
-        (
-            ((*p_ch & (64 | 32)) == 64) ? 2 :
-            (
-                ((*p_ch & (64 | 32 | 16)) == (64 | 32)) ? 3 :
-                (
-                    ((*p_ch & (64 | 32 | 16 | 8)) == (64 | 32 | 16)) ? 4 : 0
-                )
-            )
-        );
+        char utf8size = KZ_UTF8_CHAR_SIZE(*p_ch);
 
         if(!utf8size)
         {
             SDL_Log("invalid utf8 character %d (next bytes %d %d %d)\n", p_ch[0], p_ch[1], p_ch[2], p_ch[3]);
+            ++i;
             continue;
         }
 
@@ -299,17 +298,7 @@ void CKZText::RenderText(std::string epictexttorender, int x, int y)
 
         unsigned char * p_ch = (unsigned char *)&ch;
 
-        char utf8size =
-        !(*p_ch & 128) ? 1 :
-        (
-            ((*p_ch & (64 | 32)) == 64) ? 2 :
-            (
-                ((*p_ch & (64 | 32 | 16)) == (64 | 32)) ? 3 :
-                (
-                    ((*p_ch & (64 | 32 | 16 | 8)) == (64 | 32 | 16)) ? 4 : 0
-                )
-            )
-        );
+        char utf8size = KZ_UTF8_CHAR_SIZE(*p_ch);
 
         // 'i' can get out of bounds because this, dont use it after this code
         utf8char = 0;
@@ -402,17 +391,7 @@ void CKZText::CalculateRenderSize(std::string epictexttorender, int * out_x, int
 
         unsigned char * p_ch = (unsigned char *)&ch;
 
-        char utf8size =
-        !(*p_ch & 128) ? 1 :
-        (
-            ((*p_ch & (64 | 32)) == 64) ? 2 :
-            (
-                ((*p_ch & (64 | 32 | 16)) == (64 | 32)) ? 3 :
-                (
-                    ((*p_ch & (64 | 32 | 16 | 8)) == (64 | 32 | 16)) ? 4 : 0
-                )
-            )
-        );
+        char utf8size = KZ_UTF8_CHAR_SIZE(*p_ch);
 
         // 'i' can get out of bounds because this, dont use it after this code
         utf8char = 0;
