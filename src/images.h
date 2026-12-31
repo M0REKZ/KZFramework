@@ -50,7 +50,7 @@ class CKZImages
         }
         catch(const std::out_of_range & e)
         {
-            printf("Could not get image %u: %s\n", img, e.what());
+            SDL_Log("Could not get image %u: %s\n", img, e.what());
             return 0;
         }
     }
@@ -63,7 +63,7 @@ class CKZImages
         }
         catch(const std::out_of_range & e)
         {
-            printf("Could not get image %u: %s\n", img, e.what());
+            SDL_Log("Could not get image %u: %s\n", img, e.what());
             return 0;
         }
     }
