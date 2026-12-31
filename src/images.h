@@ -19,7 +19,7 @@
 #ifndef PLUSKAIZO_IMAGES_H
 #define PLUSKAIZO_IMAGES_H
 
-#include <SDL3/SDL_surface.h>
+#include <SDL3/SDL.h>
 #include <stdexcept>
 #include <unordered_map>
 
